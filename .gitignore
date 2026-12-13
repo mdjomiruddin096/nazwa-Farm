@@ -1,0 +1,13 @@
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+.commandcode/
+
+# Local credentials (live config — copy from js/config.example.js)
+js/config.js
+
+# Local test artifacts
+*.local
+.env*

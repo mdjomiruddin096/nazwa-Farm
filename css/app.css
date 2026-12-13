@@ -1,0 +1,38 @@
+/* Nazwa Farm — plain CSS only.
+   Component classes using Tailwind's @apply live in index.html inside
+   <style type="text/tailwindcss"> because the Play CDN only processes
+   @apply there, not in external stylesheets. */
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Numeric alignment for money columns */
+.num { font-variant-numeric: tabular-nums; }
+
+/* Bangla mode font swap */
+body.bn { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+
+/* Toast animation */
+@keyframes nf-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.nf-toast { animation: nf-toast-in .18s ease-out; }
+
+/* Modal animation */
+@keyframes nf-modal-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.nf-modal-panel { animation: nf-modal-in .18s ease-out; }
+
+/* Skeleton */
+@keyframes nf-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+.nf-skeleton { animation: nf-pulse 1.5s ease-in-out infinite; background: rgba(209,213,219,.7); border-radius: .5rem; }
+
+/* Subtle scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #cbd5d1 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #cbd5d1; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Print: only report content */
+@media print {
+  #sidebar, #sidebar-backdrop, header, #offline-banner, #toast-root, #modal-root, footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-pad { padding-left: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+}
